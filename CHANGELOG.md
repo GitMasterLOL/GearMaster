@@ -12,6 +12,36 @@ What the version numbers mean for GMGG:
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
+Two new gear types: hypoid ring and pinion pairs, and GT2 timing belt pulleys. It also adds clear limits and error messages for every gear type. Gears that built correctly with v1.0.0 regenerate unchanged. Published on Onshape as version **v1.1.0**.
+
+### Added
+
+- **Hypoid gear pair** gear type: a ring gear and pinion (crown wheel and pinion) in mesh, with an adjustable **Axis offset**. An offset of 0 gives a spiral bevel pair. The pinion's teeth are worked out from the ring's, so the ratio stays constant at any offset. Options: ring spiral angle, left- or right-hand pinion, ring and pinion bores, and creating both parts or only one. If the offset is too large, the error gives the largest one that works.
+- **Timing belt pulley** gear type for GT2 belts with 2 mm, 3 mm or 5 mm pitch (2GT, 3GT, 5GT). Options: toothed width, flanges on both sides, the bottom or the top, a hub on top with an optional radial set screw hole, a centre bore, and a groove clearance for printed pulleys. The feature info gives the pitch diameter, outside diameter and belt centre height.
+- **Clear limits and error messages for every gear type.** Designs are checked before they are built. An error now says what is wrong, highlights the setting and gives the largest (or smallest) value that works, or the combination of changes when one is not enough. The feature info shows the limits for the current settings, and the dialog tooltips show the allowed ranges.
+
+### Fixed
+
+- **Bevel gears that failed for no visible reason**, with "Boolean operation failed", for example module 3 mm with a 30° pressure angle. The tooth spaces ran exactly through the inner edge of the blank, so rounding decided whether the cut worked. GMGG now retries with that edge 0.1 × module lower, which leaves the teeth unchanged.
+- Other cuts and joins that Onshape refuses are retried one tooth at a time before GMGG gives up.
+- Settings that used to give crossed, vanishing or paper-thin teeth now stop with a message: very large backlash, extreme helix angles in the Normal system, bevel spiral angles above 75°, and very thin worm cores.
+- "Teeth overlap at the root circle; reduce the profile shift" no longer appears for problems that have nothing to do with profile shift.
+
+### Documentation
+
+- README: new section on limits and messages.
+- `docs/GMGG-Instructions.pdf`: new pages for hypoid pairs and timing belt pulleys, and an updated overview and last page.
+- `docs/meshing.md`: new sections on hypoid pairs (placement, choosing an offset, matching settings) and timing belt pulleys (pitch diameter, belt length).
+- README: fixed the link to the instructions PDF.
+
+### Known limitations
+
+- Hypoid pairs have 90° shafts only, and the pinion is made without a shaft. The teeth touch along their full length, without the slight crowning of real axle gears, so leave some backlash.
+- Hypoid pairs with nearly equal tooth counts, little spiral and a wide face can lose the shape of the pinion's teeth. GMGG then says so; ratios of 2:1 and up are not affected in normal use.
+- Pulley grooves follow the belt's tooth shape, because Gates does not publish the GT2 pulley groove. Use **Groove clearance** if a printed pulley grips the belt too tightly.
+
 ## [1.0.0] - 2026-12-15
 
 First public release, published on Onshape as version **v1.0.0**.
@@ -69,5 +99,6 @@ GMGG is a FeatureScript port of the [GF Gear Generator](https://github.com/Centu
 
 - Onshape document versions V1 to V4 were development snapshots made before this release. Use v1.0.0 or later.
 
-[Unreleased]: https://github.com/GitMasterLOL/GearMaster/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/GitMasterLOL/GearMaster/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/GitMasterLOL/GearMaster/releases/tag/v1.1.0
 [1.0.0]: https://github.com/GitMasterLOL/GearMaster/releases/tag/v1.0.0

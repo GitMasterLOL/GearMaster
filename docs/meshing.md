@@ -66,6 +66,18 @@ GMGG makes one bevel gear per feature. Each gear sits with its flat back face on
 2. **Join the apexes:** move it up by `(apex height of gear 1) − (apex height of gear 2)`, taking both values from the feature info. The two cone apexes now coincide.
 3. **Tilt:** rotate it by `Σ` about a line through the shared apex parallel to the Y axis, in the direction that swings gear 2's back face towards +X. In right-hand-rule terms that is `−Σ` about +Y. For 90° shafts gear 2 ends up lying on its side, back face towards +X, resting on gear 1's teeth.
 
+## Hypoid gear pairs
+
+A hypoid pair is a ring gear and a pinion whose axes are at 90° but miss each other by the **Axis offset**. GMGG creates both already in mesh.
+
+- **Where things are:** the ring's axis is Z and its back face is on the Top plane. The pinion's axis runs along X at the height "Pinion axis at Z" from the feature info, and at Y = −offset (left-hand pinion) or Y = +offset (right-hand pinion).
+- **They are a matched set:** the pinion's teeth are the shape the ring's teeth sweep out, so they fit only the ring made with the same settings. If you make them in two features (**Ring only** and **Pinion only**), give both exactly the same values.
+- **Spiral angles:** you set the ring's. The pinion's is larger, by more the bigger the offset. With no offset they are equal.
+- **Pinion size:** the pinion grows with the offset, so its diameter is not `m × z`. The ratio is still exactly `z_ring / z_pinion`.
+- **Choosing an offset:** 10–15% of the ring's pitch diameter is a good start. GMGG allows up to 25%, or less when the teeth would no longer work, and the error then gives the limit. More offset means more sliding and friction.
+- **Offset side:** each hand of pinion works on one side only. Turn **Left-hand pinion** on or off to move the pinion to the other side.
+- **Turning them:** both gears turn the same way about +X and +Z. When the pinion turns by `θ`, the ring turns by `θ × z_pinion / z_ring`.
+
 ## Worm drives
 
 Created already in mesh:
@@ -75,6 +87,17 @@ Created already in mesh:
   - **Hobbed wheel:** cut by the worm itself in its final position, so it always matches.
 
 Moving one part on its own breaks the mesh. Move both together, or use the **Location** mate connector, which moves every part of the feature at once.
+
+## Timing belt pulleys
+
+Notation: `p` belt pitch (2, 3 or 5 mm), `z` number of pulley teeth, `PLD` pitch line differential (0.254, 0.381 and 0.5715 mm for GT2 2, 3 and 5 mm).
+
+- **Pitch diameter:** `D = z × p / π`. This is where the belt's tension cords run, so it sets the speed ratio: `z_driven / z_driver`.
+- **Outside diameter:** `D − 2 × PLD`. The belt's backing rests on it.
+- **Placement:** the feature info gives "Belt centre at Z". Line up that height on both pulleys of a drive.
+- **Belt length for a centre distance C:** `L ≈ 2C + π (D1 + D2) / 2 + (D1 − D2)² / (4C)`. Belts come in whole numbers of teeth, so round `L / p` to a whole number and solve back for C.
+- **Same-size pulleys:** `L = 2C + z × p`, so C = (belt teeth − z) × p / 2 exactly.
+- **Groove clearance:** start at 0 and add 0.05–0.1 mm only if the belt has to be forced into the grooves.
 
 ## Radial vs normal helical system
 
