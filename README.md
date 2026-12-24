@@ -2,7 +2,7 @@
 
 <img src="assets/GMGG%20logo.svg" alt="GMGG logo" width="160">
 
-GearMaster Gear Generator (GMGG) is an Onshape custom feature (FeatureScript) that generates involute gears directly in a Part Studio. It covers spur, helical, double helical, profile-shifted, internal, rack, bevel and worm gears, hypoid ring and pinion pairs, and GT2 timing belt pulleys. Each is one fully parametric feature that updates when you edit it.
+GearMaster Gear Generator (GMGG) is an Onshape custom feature (FeatureScript) that generates involute gears directly in a Part Studio. It covers spur, helical, double helical, profile-shifted, internal, rack, bevel, worm gears, hypoid ring and pinion pairs, and GT2 timing belt pulleys. Each is one fully parametric feature that updates when you edit it.
 
 GMGG is derived from the [GF Gear Generator](https://github.com/CenturySturgeon/GF-Gear-Generator) add-in for Autodesk Fusion by CenturySturgeon, and covers every gear type that add-in offers. It is an independent project and is not affiliated with or endorsed by the GF Gear Generator authors.
 
